@@ -12,8 +12,11 @@ jobs:
       - name: Install woff2 tool
         run: sudo apt-get update && sudo apt-get install -y woff2
 
-      - name: Decompress Font
-        run: woff2_decompress *.woff2
+      - name: Decompress Fonts
+        run: |
+          for f in *.woff2; do
+            woff2_decompress "$f"
+          done
 
       - name: Upload TTF Artifact
         uses: actions/upload-artifact@v4
