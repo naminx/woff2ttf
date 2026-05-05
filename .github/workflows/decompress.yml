@@ -1,0 +1,22 @@
+name: WOFF2 to TTF Converter
+on: 
+  workflow_dispatch: # อนุญาตให้กดรันแบบ Manual ได้
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install woff2 tool
+        run: sudo apt-get update && sudo apt-get install -y woff2
+
+      - name: Decompress Font
+        run: woff2_decompress *.woff2
+
+      - name: Upload TTF Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: converted-ttf-fonts
+          path: "*.ttf"
